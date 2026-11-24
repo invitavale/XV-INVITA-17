@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es" class="intro-lock">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yerianny - Mis XV Años</title>
+    <meta name="description" content="Estás invitado a celebrar los XV años de Yerianny · Sábado 12 de Diciembre de 2026 · Hotel Villa Encanto, Salón Jardín de las Hadas.">
+    <!-- Vista previa al compartir por WhatsApp / redes -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Invitavale">
+    <meta property="og:url" content="http://invitavale.com/XV-Yerianny/">
+    <meta property="og:title" content="Mis XV Años · Yerianny">
+    <meta property="og:description" content="Sábado 12 de Diciembre de 2026 · 7:00 p.m. · Hotel Villa Encanto, Salón Jardín de las Hadas. ¡Te espero en mi bosque encantado!">
+    <meta property="og:image" content="http://invitavale.com/XV-Yerianny/portada-whatsapp.jpg">
+    <meta property="og:image:secure_url" content="https://invitavale.com/XV-Yerianny/portada-whatsapp.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yerianny, XV Años">
+    <meta property="og:locale" content="es_DO">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mis XV Años · Yerianny">
+    <meta name="twitter:description" content="Sábado 12 de Diciembre de 2026 · Hotel Villa Encanto, Salón Jardín de las Hadas">
+    <meta name="twitter:image" content="http://invitavale.com/XV-Yerianny/portada-whatsapp.jpg">
+    <link rel="preload" as="image" href="intro-poster.jpg">
+    <link rel="preload" as="image" href="foto0.jpg">
+    <link rel="preload" as="image" href="mariposa.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CCSB.css?v=43">
+    <style>
+        /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
+        .carousel-track-container {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+            overflow: visible;
+        }
+        .carousel-item {
+            flex: 0 0 33.333%; /* 3 imágenes por fila en PC */
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0; /* usamos gap del track para separación */
+        }
+        .carousel-item img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 0;
+            box-shadow: 0 10px 24px rgba(92, 107, 62,0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Marco tipo polaroid ajustado al tamaño real de cada foto:
+           delgado en los tres lados y un poco más grueso en la base. */
+        .framed-photo {
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            box-sizing: border-box !important;
+            margin: 0 auto;
+            object-fit: contain !important;
+            background: #5C6B3E !important;
+            border: 6px solid #5C6B3E !important;
+            border-bottom-width: 20px !important;
+        }
+
+        @media (min-width: 769px) {
+            .carousel-item.is-center .framed-photo {
+                transform: scale(1.12) rotate(-0.2deg);
+                box-shadow: 0 34px 68px rgba(92, 107, 62,0.45);
+            }
+        }
+        
+        /* Mobile: una imagen centrada */
+        @media (max-width: 768px) {
+            .carousel-item {
+                flex: 0 0 100% !important; /* 1 imagen por vista en móvil */
+                padding: 0 6px !important;
+                height: 380px !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 380px !important;
+                object-fit: contain !important;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 4px !important;
+                border-bottom-width: 14px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 320px !important;
+                object-fit: contain !important;
+                border-radius: 0;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 3px !important;
+                border-bottom-width: 10px !important;
+            }
+            
+            .carousel-item {
+                flex: 0 0 100% !important;
+                padding: 0 8px !important;
+                height: 320px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2;
+            padding: 0 10px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Ajuste temporal: mantener altura visible sin tocar el attachment */
+        @media (min-width: 1025px) {
+            .hero-section {
+                background-image: url('foto0.jpg') !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main-center">
+        <!-- Intro: video de la puerta. Al tocarlo arranca todo (video + música) -->
+        <div id="introVideo" class="intro-video" role="button" tabindex="0"
+             aria-label="Toca para abrir la invitación de Yerianny">
+            <video id="doorVideo" poster="intro-poster.jpg"
+                   playsinline webkit-playsinline preload="auto">
+                <source src="intro.mp4" type="video/mp4">
+                <source src="intro.webm" type="video/webm">
+            </video>
+            <div class="intro-light"></div>
+            <button class="intro-hint" type="button" tabindex="-1">
+                <span class="intro-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                </span>
+                Toca para abrir
+            </button>
+        </div>
+
+        <!-- Música de fondo -->
+        <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
+        <!-- Reproductor de música -->
+        <div id="musicPlayer" class="music-player" style="display: none;">
+            <button id="musicToggle" class="music-button modern-icon" title="Reproducir/Pausar música">
+                <svg id="volumeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#5C6B3E" stroke="#fff" stroke-width="1"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="#5C6B3E" stroke-width="2"></path>
+                    <circle cx="6.5" cy="12" r="1" fill="#EDB3C2"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section" data-butterflies="2">
+            <img class="hero-bg" src="foto0.jpg" alt="Portada XV años de Yerianny">
+            <div class="hero-overlay"></div>
+            <div class="top-garland">
+                <img src="separador-flores.png" alt="">
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="date date-hidden" aria-hidden="true">12.12.2026</div>
+                    <p class="hero-kicker">Mis XV Años</p>
+                    <h1 class="names">Yerianny</h1>
+                    <p class="hero-frase">Quince primaveras han florecido en mi vida,<br>y hoy quiero celebrarlas contigo.</p>
+                    <div class="scroll-indicator">
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <!-- Countdown -->
+        <section class="countdown-section" data-butterflies="1">
+            <img src="bosque/reloj-arena.webp" alt="" class="icono-bosque icono-reloj" aria-hidden="true">
+            <h2 class="section-title">Faltan</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">DÍAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">HORAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">MINUTOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">SEGUNDOS</div>
+                </div>
+            </div>
+            <div id="paseInvitacion" class="pase-invitacion" hidden>
+                <div class="pase-izq">
+                    <span class="pase-num" id="paseNum">1</span>
+                    <span class="pase-tag" id="paseTag">Pase</span>
+                </div>
+                <div class="pase-der">
+                    <p class="pase-texto">Esta invitación es válida para</p>
+                    <p class="pase-numero"><span id="paseCantidad">1</span> <span id="paseUnidad">persona</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fecha y Lugar -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="events-section" data-butterflies="2">
+            <div class="events-container events-container-single">
+                <!-- Fiesta de XV -->
+                <div class="event-card">
+                    <div class="event-icon modern-icon tiara-icon">
+                        <img src="bosque/tiara.webp" alt="Tiara" class="icono-bosque icono-tiara">
+                    </div>
+                    <h3 class="event-title">Fiesta de XV Años</h3>
+                    <div class="event-details">
+                        <h4>Día</h4>
+                        <p>Sábado 12 de Diciembre de 2026</p>
+                        <p class="event-punctuality">7:00 p.m. – 12:00 a.m.</p>
+                    </div>
+                    <div class="event-details">
+                        <h4>Lugar</h4>
+                        <p>Hotel Villa Encanto</p>
+                        <p class="event-address">Salón Jardín de las Hadas</p>
+                    </div>
+                    <button class="btn-wedding" onclick="openLocation('reception')">¿Cómo llegar?</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="gallery-section" data-butterflies="3">
+            <div class="gallery-container">
+                <h2 class="section-title">Retratos de mis 15 Años</h2>
+                <p class="section-subtitle">Cada foto guarda un pedacito de esta historia que hoy florece</p>
+                
+                <div class="camera-icon modern-icon">
+                    <img src="bosque/camara.webp" alt="Cámara" class="icono-bosque">
+                </div>
+                <!-- Carrusel -->
+                <div class="carousel-container">
+                  <button class="carousel-btn carousel-prev" id="prevBtn" aria-label="Foto anterior">‹</button>
+                  <div class="carousel-track-container">
+                    <div class="carousel-track" id="carouselTrack">
+                      <div class="carousel-item">
+                        <div class="pola-card"><span class="pola-tape" aria-hidden="true"></span><img class="framed-photo pola-photo" src="foto1.jpg" alt="Foto 1 de los XV años de Yerianny"><span class="pola-cap" aria-hidden="true">Yerianny</span></div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="pola-card"><span class="pola-tape" aria-hidden="true"></span><img class="framed-photo pola-photo" src="foto2.jpg" alt="Foto 2 de los XV años de Yerianny"><span class="pola-cap" aria-hidden="true">Yerianny</span></div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="pola-card"><span class="pola-tape" aria-hidden="true"></span><img class="framed-photo pola-photo" src="foto3.jpg" alt="Foto 3 de los XV años de Yerianny"><span class="pola-cap" aria-hidden="true">Yerianny</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="carousel-btn carousel-next" id="nextBtn" aria-label="Foto siguiente">›</button>
+                </div>
+
+                <div class="carousel-counter">
+                  <span id="currentSlide">1</span> / <span id="totalSlides">3</span> fotos
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Party Information -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="party-section" data-butterflies="3">
+            <div class="party-container">
+                <h2 class="section-title">Detalles</h2>
+                <p class="section-subtitle">Hagamos juntos una fiesta épica. Aquí algunos detalles a tener en cuenta.</p>
+
+                <div class="party-grid">
+                    <div class="party-card">
+                        <div class="party-icon modern-icon bowtie-icon">
+                            <img src="bosque/vestido.webp" alt="Vestido" class="icono-bosque">
+                        </div>
+                        <h3>Código de Vestimenta</h3>
+                        <p class="dress-resumen">Formal elegante</p>
+                        <p class="dress-nota">El rosado está reservado para la quinceañera</p>
+                        <button class="btn-wedding" onclick="showDressCode()">Ver más</button>
+                    </div>
+
+                    <div class="party-card">
+                        <div class="party-icon modern-icon">
+                            <img src="bosque/polaroids.webp" alt="Fotos" class="icono-bosque">
+                        </div>
+                        <h3>Comparte tus Fotos</h3>
+                        <p>Ayúdanos a capturar cada momento, sube las fotos que tomes durante la fiesta.</p>
+                        <button class="btn-wedding" onclick="sharePhotos()">Subir Fotos</button>
+                    </div>
+
+                    <div class="party-card">
+                        <div class="party-icon modern-icon">
+                            <img src="bosque/letrero.webp" alt="Aviso" class="icono-bosque">
+                        </div>
+                        <h3>Sobre los Niños</h3>
+                        <p>Con mucho cariño, esta celebración es para adultos. Solo asistirán los niños de la familia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gifts -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="gifts-section" data-butterflies="2">
+            <div class="gifts-container">
+                <h2 class="section-title">Regalos</h2>
+                <p class="section-subtitle">Tu presencia es mi mejor regalo. Si deseas obsequiarme algo, aquí te dejo algunas ideas que me encantarían.</p>
+                
+                <div class="gift-icon modern-icon">
+                    <img src="bosque/regalo.webp" alt="Regalo" class="icono-bosque">
+                </div>
+
+                <button class="btn-wedding" onclick="showGifts()">Ver ideas de regalo</button>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <section class="rsvp-section" data-butterflies="1">
+            <div class="rsvp-container">
+                <h2 class="section-title">Confirma tu Asistencia</h2>
+                <p class="section-subtitle">Por favor confirma tu asistencia antes del 5 de Diciembre de 2026</p>
+                
+                <div class="whatsapp-icon modern-icon">
+                    <img src="bosque/carta.webp" alt="Carta" class="icono-bosque">
+                </div>
+
+                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="section-divider">
+            <img src="separador-flores.png" alt="">
+        </div>
+        <footer class="footer" data-butterflies="1">
+            <div class="footer-content">
+                <p>Con cariño,</p>
+                <h3>Yerianny</h3>
+                <p class="footer-date">12 de Diciembre, 2026</p>
+            </div>
+        </footer>
+        </div>
+
+        <!-- Modal Dress Code -->
+        <div id="dresscodeModal" class="modal-overlay" onclick="closeDressCodeModal(event)">
+            <div class="dresscode-modal" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeDressCodeModal()" aria-label="Cerrar">&times;</button>
+                <h2 class="modal-title-dark">Código de Vestimenta</h2>
+                <p class="modal-text-dark"><strong>Formal elegante</strong></p>
+                <p class="modal-text-dark">El color rosado es exclusivo de la quinceañera; te pedimos elegir otro tono para tu vestuario.</p>
+                <div class="dresscode-colors">
+                    <span class="color-dot" style="background:#F2B8C6;" title="Rosado reservado para la quinceañera"></span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Modal Regalos -->
+        <div id="giftsModal" class="modal-overlay" onclick="closeGiftsModal()">
+            <div class="regalos-modal" role="dialog" aria-modal="true" aria-labelledby="regalosTitulo" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeGiftsModal()" aria-label="Cerrar">&times;</button>
+                <img src="bosque/regalo.webp" alt="" class="regalos-icono" aria-hidden="true">
+                <h2 id="regalosTitulo" class="regalos-titulo">Ideas de Regalo</h2>
+                <p class="regalos-intro">Toca cada categoría para ver los detalles</p>
+                <div class="regalos-lista">
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/skincare.webp" alt="Skincare" loading="lazy"></span><span class="regalo-titulo">Skincare<small>Rhode · La Roche-Posay · CeraVe</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <p class="regalo-sub">Rhode</p>
+                            <ul class="regalo-lista">
+                                <li>Sets de skincare</li>
+                            </ul>
+                            <p class="regalo-sub">La Roche-Posay</p>
+                            <ul class="regalo-lista">
+                                <li>Limpiador facial</li>
+                                <li>Crema para el acné</li>
+                                <li>Crema hidratante</li>
+                            </ul>
+                            <p class="regalo-sub">CeraVe</p>
+                            <ul class="regalo-lista">
+                                <li>Productos de cuidado facial</li>
+                            </ul>
+                            <div class="regalo-links">
+                                <a href="https://www.laroche-posay.es/buscar?q=Crema" target="_blank" rel="noopener">La Roche-Posay <span aria-hidden="true">↗</span></a>
+                                <a href="https://www.cerave.com/" target="_blank" rel="noopener">CeraVe <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/ropa.webp" alt="Ropa" loading="lazy"></span><span class="regalo-titulo">Ropa<small>Talla M · Bershka · Zara</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <ul class="regalo-lista">
+                                <li>Talla <strong>M</strong></li>
+                                <li>Bershka</li>
+                                <li>Zara</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/zapatos.webp" alt="Zapatos" loading="lazy"></span><span class="regalo-titulo">Zapatos<small>Adidas Samba y Gazelle</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <p class="regalo-sub">Adidas</p>
+                            <ul class="regalo-lista">
+                                <li>Samba</li>
+                                <li>Gazelle Silver</li>
+                                <li>Gazelle blanco con rosa</li>
+                                <li>Gazelle marrón con rosa</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/bath.webp" alt="Bath & Body Works" loading="lazy"></span><span class="regalo-titulo">Bath &amp; Body Works<small>Fragancias dulces y sets</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <ul class="regalo-lista">
+                                <li>Fragancias de vainilla</li>
+                                <li>Fragancias dulces (Sweet)</li>
+                                <li>Olor a caramelo</li>
+                                <li>Sets de baño y cuerpo</li>
+                            </ul>
+                            <div class="regalo-links">
+                                <a href="https://www.bathandbodyworks.com/" target="_blank" rel="noopener">Bath &amp; Body Works <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/joyeria.webp" alt="Joyería" loading="lazy"></span><span class="regalo-titulo">Joyería<small>Zarcillos · Pulseras · Collares</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <p class="regalo-sub">Colores favoritos</p>
+                            <ul class="regalo-lista">
+                                <li><span class="regalo-color" style="--c:#D4AF61"></span>Dorado</li>
+                                <li><span class="regalo-color" style="--c:#F2B8C6"></span>Rosa</li>
+                                <li><span class="regalo-color" style="--c:#7FA7D6"></span>Azul</li>
+                                <li><span class="regalo-color" style="--c:#1F7A55"></span>Verde esmeralda</li>
+                            </ul>
+                            <p class="regalo-sub">Piezas</p>
+                            <ul class="regalo-lista">
+                                <li>Zarcillos</li>
+                                <li>Pulseras</li>
+                                <li>Collares</li>
+                            </ul>
+                            <div class="regalo-links">
+                                <a href="https://kbstores.com.do/search?type=product%2Carticle%2Cpage%2Ccollection&q=Verde" target="_blank" rel="noopener">KB Stores <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/accesorios.webp" alt="Accesorios" loading="lazy"></span><span class="regalo-titulo">Accesorios<small>Lentes de sol · Carteras</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <ul class="regalo-lista">
+                                <li>Lentes de sol</li>
+                                <li>Carteras H&amp;M o Zara</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/relojes.webp" alt="Relojes" loading="lazy"></span><span class="regalo-titulo">Relojes<small>Apple Watch · Casio</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <ul class="regalo-lista">
+                                <li>Apple Watch</li>
+                                <li>Casio</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/makeup.webp" alt="Makeup" loading="lazy"></span><span class="regalo-titulo">Makeup<small>Gloss · Rubores</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <ul class="regalo-lista">
+                                <li>Gloss</li>
+                                <li>Blushes (rubores)</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/cuidado.webp" alt="Cuidado personal" loading="lazy"></span><span class="regalo-titulo">Cuidado personal<small>Sets de cuidado personal</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <ul class="regalo-lista">
+                                <li>Set de cuidado personal</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <details class="regalo-cat">
+                        <summary><span class="regalo-img"><img src="regalos/rizadora.webp" alt="Rizadora" loading="lazy"></span><span class="regalo-titulo">Hair tools<small>Rizadora</small></span><span class="regalo-flecha" aria-hidden="true"></span></summary>
+                        <div class="regalo-cuerpo">
+                            <ul class="regalo-lista">
+                                <li>Rizadora para el cabello</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+                <div class="regalos-giftcards">
+                    <p class="regalos-gc-titulo">Gift Cards</p>
+                    <img src="regalos/giftcards.webp" alt="Gift cards" class="regalos-gc-img" loading="lazy">
+                    <div class="regalos-chips"><span>KB Stores</span><span>Zara</span><span>Stradivarius</span><span>H&amp;M</span><span>Bath &amp; Body Works</span><span>Victoria's Secret</span></div>
+                </div>
+                <p class="regalos-gracias">¡Gracias por tu cariño! — Yerianny</p>
+            </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div id="toast" class="toast">
+            <div id="toastContent"></div>
+        </div>
+
+        <script>
+        (function() {
+            try {
+                if ('caches' in window) {
+                    caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+                }
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+                }
+            } catch(e) {}
+        })();
+        </script>
+        <script src="JAVAB.js?v=26" defer></script>
+</body>
+</html>
