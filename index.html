@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yerianny - Mis XV Años</title>
-    <meta name="description" content="Estás invitado a celebrar los XV años de Yerianny · Sábado 12 de Diciembre de 2026 · Hotel Villa Encanto, Salón Jardín de las Hadas.">
+    <meta name="description" content="Estás invitado a celebrar los XV años de Yerianny · Sábado 11 de Diciembre de 2027 · Hotel Villa Encanto, Salón Jardín de las Hadas.">
     <!-- Vista previa al compartir por WhatsApp / redes -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Invitavale">
-    <meta property="og:url" content="http://invitavale.com/XV-Yerianny/">
+    <meta property="og:url" content="https://invitavale.com/XV-INVITA-17/">
     <meta property="og:title" content="Mis XV Años · Yerianny">
-    <meta property="og:description" content="Sábado 12 de Diciembre de 2026 · 7:00 p.m. · Hotel Villa Encanto, Salón Jardín de las Hadas. ¡Te espero en mi bosque encantado!">
-    <meta property="og:image" content="http://invitavale.com/XV-Yerianny/portada-whatsapp.jpg">
-    <meta property="og:image:secure_url" content="https://invitavale.com/XV-Yerianny/portada-whatsapp.jpg">
+    <meta property="og:description" content="Sábado 11 de Diciembre de 2027 · 7:00 p.m. · Hotel Villa Encanto, Salón Jardín de las Hadas. ¡Te espero en mi bosque encantado!">
+    <meta property="og:image" content="https://invitavale.com/XV-INVITA-17/portada-whatsapp.jpg">
+    <meta property="og:image:secure_url" content="https://invitavale.com/XV-INVITA-17/portada-whatsapp.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,15 +20,15 @@
     <meta property="og:locale" content="es_DO">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mis XV Años · Yerianny">
-    <meta name="twitter:description" content="Sábado 12 de Diciembre de 2026 · Hotel Villa Encanto, Salón Jardín de las Hadas">
-    <meta name="twitter:image" content="http://invitavale.com/XV-Yerianny/portada-whatsapp.jpg">
+    <meta name="twitter:description" content="Sábado 11 de Diciembre de 2027 · Hotel Villa Encanto, Salón Jardín de las Hadas">
+    <meta name="twitter:image" content="https://invitavale.com/XV-INVITA-17/portada-whatsapp.jpg">
     <link rel="preload" as="image" href="intro-poster.jpg">
     <link rel="preload" as="image" href="foto0.jpg">
     <link rel="preload" as="image" href="mariposa.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=43">
+    <link rel="stylesheet" href="CCSB.css?v=44">
     <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
         .carousel-track-container {
@@ -166,7 +166,7 @@
 
     </style>
 </head>
-<body>
+<body data-iv-fecha="2027-12-11T19:00:00-04:00">
     <div class="main-center">
         <!-- Intro: video de la puerta. Al tocarlo arranca todo (video + música) -->
         <div id="introVideo" class="intro-video" role="button" tabindex="0"
@@ -208,7 +208,7 @@
             </div>
             <div class="hero-content">
                 <div class="hero-text">
-                    <div class="date date-hidden" aria-hidden="true">12.12.2026</div>
+                    <div class="date date-hidden" aria-hidden="true">11.12.2027</div>
                     <p class="hero-kicker">Mis XV Años</p>
                     <h1 class="names">Yerianny</h1>
                     <p class="hero-frase">Quince primaveras han florecido en mi vida,<br>y hoy quiero celebrarlas contigo.</p>
@@ -248,15 +248,13 @@
                     <div class="countdown-label">SEGUNDOS</div>
                 </div>
             </div>
-            <div id="paseInvitacion" class="pase-invitacion" hidden>
-                <div class="pase-izq">
-                    <span class="pase-num" id="paseNum">1</span>
-                    <span class="pase-tag" id="paseTag">Pase</span>
+            <!-- Invitado: solo sale con el enlace personal (?i=CODIGO) del panel de Invitavale -->
+            <div class="pase" data-iv-solo="personal" hidden>
+                <div class="pase-nombre">
+                    <p>Pase para</p>
+                    <h3 data-iv="nombre"></h3>
                 </div>
-                <div class="pase-der">
-                    <p class="pase-texto">Esta invitación es válida para</p>
-                    <p class="pase-numero"><span id="paseCantidad">1</span> <span id="paseUnidad">persona</span></p>
-                </div>
+                <div class="pase-lugares"><b id="paseNum"></b><span id="paseTag"></span></div>
             </div>
         </section>
 
@@ -274,7 +272,7 @@
                     <h3 class="event-title">Fiesta de XV Años</h3>
                     <div class="event-details">
                         <h4>Día</h4>
-                        <p>Sábado 12 de Diciembre de 2026</p>
+                        <p>Sábado 11 de Diciembre de 2027</p>
                         <p class="event-punctuality">7:00 p.m. – 12:00 a.m.</p>
                     </div>
                     <div class="event-details">
@@ -389,13 +387,14 @@
         <section class="rsvp-section" data-butterflies="1">
             <div class="rsvp-container">
                 <h2 class="section-title">Confirma tu Asistencia</h2>
-                <p class="section-subtitle">Por favor confirma tu asistencia antes del 5 de Diciembre de 2026</p>
+                <p class="section-subtitle">Tu respuesta me ayuda a preparar todo para recibirte</p>
                 
                 <div class="whatsapp-icon modern-icon">
                     <img src="bosque/carta.webp" alt="Carta" class="icono-bosque">
                 </div>
 
-                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button>
+                <!-- Confirmación del panel de Invitavale: se dibuja sola -->
+            <div id="iv-confirmar" data-placeholder="Déjame un mensaje (opcional)"></div>
             </div>
         </section>
 
@@ -407,7 +406,7 @@
             <div class="footer-content">
                 <p>Con cariño,</p>
                 <h3>Yerianny</h3>
-                <p class="footer-date">12 de Diciembre, 2026</p>
+                <p class="footer-date">11 de Diciembre, 2027</p>
             </div>
         </footer>
         </div>
@@ -584,6 +583,7 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=26" defer></script>
+        <script src="JAVAB.js?v=27" defer></script>
+    <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

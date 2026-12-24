@@ -369,7 +369,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2026-12-12T19:00:00').getTime();
+    const targetDate = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */.getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -603,10 +603,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
 });
 
-function confirmAttendance() {
-    // Ejemplo: aquí se debe colocar el enlace real al formulario de Google Forms.
-    aquiVaEsto('Confirmar Asistencia');
-}
 
 // Sistema de Toast
 function showToast(title, message) {
@@ -901,34 +897,11 @@ document.addEventListener('DOMContentLoaded', () => {
     else poner();
 })();
 
-
-// =========================================================
-// Pases por invitado: se lee del enlace.
-//   .../XV-Yerianny/?p=1  -> "1 persona"
-//   .../XV-Yerianny/?p=2  -> "2 personas"
-// También acepta ?pases=, ?personas= o ?invitados=. Sin número, no se muestra.
-// =========================================================
-(function pasesInvitacion() {
-    const mostrar = () => {
-        const caja = document.getElementById('paseInvitacion');
-        if (!caja) return;
-        let valor = null;
-        try {
-            const q = new URLSearchParams(window.location.search);
-            valor = q.get('p') || q.get('pases') || q.get('personas') || q.get('invitados');
-            if (!valor && window.location.hash) {
-                const hq = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-                valor = hq.get('p') || hq.get('pases');
-            }
-        } catch (e) {}
-        const n = parseInt(valor, 10);
-        if (!n || n < 1 || n > 50) return;
-        document.getElementById('paseCantidad').textContent = n;
-        document.getElementById('paseUnidad').textContent = n === 1 ? 'persona' : 'personas';
-        document.getElementById('paseNum').textContent = n;
-        document.getElementById('paseTag').textContent = n === 1 ? 'Pase' : 'Pases';
-        caja.hidden = false;
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mostrar);
-    else mostrar();
-})();
+// Pase tipo boleto: la cantidad de lugares viene del panel de Invitavale
+document.addEventListener('invitavale:listo', e => {
+    const pase = document.querySelector('.pase');
+    if (!pase || !e.detail) return;
+    document.getElementById('paseNum').textContent = e.detail.lugares;
+    document.getElementById('paseTag').textContent = e.detail.lugares === 1 ? 'lugar' : 'lugares';
+    pase.classList.toggle('nombre-largo', e.detail.nombre.length > 24);
+});

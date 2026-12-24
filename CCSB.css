@@ -2381,127 +2381,6 @@ body, .countdown-number, .event-details p, .footer-date, .section-subtitle, .rsv
 .modal-text-dark strong { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.3rem; color: var(--oliva-700); }
 .dresscode-modal .color-dot { width: 34px; height: 34px; border-color: rgba(98,112,69,0.25); box-shadow: 0 2px 6px rgba(47,59,25,0.18); }
 
-/* Pase por invitado (debajo del contador) */
-.pase-invitacion {
-    position: relative; z-index: 1;
-    margin: 1.4rem auto 0;
-    max-width: 280px;
-    padding: 0.9rem 1.4rem 0.8rem;
-    text-align: center;
-    border: 1px solid var(--oliva-300);
-    border-radius: 1.2rem;
-    background: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 0 0 4px rgba(98, 112, 69, 0.08);
-}
-.pase-invitacion[hidden] { display: none; }
-.pase-adorno {
-    position: absolute; top: -8px; left: 50%; translate: -50% 0;
-    width: 16px; height: 16px;
-    background: #FFFFFF var(--estrella) center / 14px 14px no-repeat;
-    border-radius: 50%;
-}
-.pase-texto {
-    margin: 0 !important;
-    font-family: 'Cormorant Garamond', Georgia, serif !important;
-    font-weight: 600 !important; font-size: 1rem !important;
-    color: var(--oliva-900) !important;
-}
-.pase-numero {
-    margin: 0.1rem 0 0 !important;
-    font-family: 'Playfair Display', Georgia, serif !important;
-    font-style: italic; font-weight: 500;
-    font-size: 1.55rem !important;
-    color: var(--oliva-700) !important;
-    font-variant-numeric: lining-nums;
-}
-
-/* ===== Pase tipo boleto, dividido ===== */
-.pase-invitacion {
-    display: flex !important;
-    align-items: stretch;
-    max-width: 330px !important;
-    margin: 1.6rem auto 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: 14px !important;
-    background: #FFFFFF !important;
-    box-shadow: 0 0 0 1px rgba(98, 112, 69, 0.35), 0 12px 26px -14px rgba(47, 59, 25, 0.45) !important;
-    overflow: hidden;
-    position: relative;
-}
-.pase-invitacion[hidden] { display: none !important; }
-.pase-adorno { display: none; }
-.pase-izq {
-    flex: 0 0 96px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 0.9rem 0.4rem;
-    background:
-        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.14), transparent 60%),
-        linear-gradient(160deg, #6E7D4E 0%, #627045 45%, #4E5A33 100%);
-    color: #FFFFFF;
-    position: relative;
-}
-.pase-izq::before {
-    content: "";
-    position: absolute; inset: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 9px;
-    pointer-events: none;
-}
-.pase-num {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic; font-weight: 500;
-    font-size: 2.6rem; line-height: 1;
-    font-variant-numeric: lining-nums;
-}
-.pase-tag {
-    margin-top: 0.3rem;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 700; font-size: 0.66rem;
-    letter-spacing: 0.28em; text-transform: uppercase;
-    padding-left: 0.28em;
-}
-.pase-der {
-    flex: 1;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 0.85rem 1rem 0.85rem 1.35rem;
-    text-align: left;
-    position: relative;
-    background: linear-gradient(180deg, #FFFFFF 0%, #FBF3F5 100%);
-}
-/* línea de corte punteada con muescas */
-.pase-der::before {
-    content: "";
-    position: absolute; left: 0; top: 10px; bottom: 10px;
-    border-left: 1.5px dashed rgba(98, 112, 69, 0.55);
-}
-.pase-invitacion::before,
-.pase-invitacion::after {
-    content: "";
-    position: absolute; left: 96px;
-    width: 16px; height: 16px;
-    translate: -50% 0;
-    border-radius: 50%;
-    background: #FFFFFF;
-    box-shadow: inset 0 0 0 1px rgba(98, 112, 69, 0.35);
-    z-index: 2;
-}
-.pase-invitacion::before { top: -8px; }
-.pase-invitacion::after  { bottom: -8px; }
-.pase-texto {
-    font-size: 0.72rem !important;
-    letter-spacing: 0.14em !important;
-    text-transform: uppercase;
-    font-weight: 700 !important;
-    color: var(--oliva-500) !important;
-    line-height: 1.3 !important;
-}
-.pase-numero {
-    margin-top: 0.25rem !important;
-    font-size: 1.45rem !important;
-    padding-top: 0.3rem;
-    border-top: 1px solid rgba(169, 180, 138, 0.6);
-}
 .countdown-section { padding-bottom: 4rem !important; }
 
 /* =========================================================
@@ -2752,3 +2631,25 @@ body, .countdown-number, .event-details p, .footer-date, .section-subtitle, .rsv
     .gallery-section .carousel-item { height: 396px !important; }
     .gallery-section .carousel-item img { max-height: 380px !important; }
 }
+
+/* Nombre del invitado y confirmación (panel de Invitavale) */
+.pase[hidden] { display: none; }
+.pase p { margin: 0; }
+.pase h3 { margin: 0.35rem 0 0.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+#iv-confirmar { width: 100%; box-sizing: border-box; }
+#iv-confirmar { --iv-acento: #5C6B3E; --iv-sobre: #fff; --iv-suave: #46522D; --iv-borde: rgba(92, 107, 62, 0.45); --iv-fondo: rgba(255, 255, 255, 0.94); --iv-titulo: 'Playfair Display', serif; order: 3; position: relative; z-index: 2; width: calc(100% - 2.6rem); color: #3A4524; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.12rem; font-weight: 600; }
+#iv-confirmar .iv-h { color: #4E5C32 !important; font-family: 'Playfair Display', Georgia, serif !important; font-style: italic; font-weight: 500 !important; font-size: 1.55rem !important; }
+#iv-confirmar p { padding-left: 0 !important; padding-right: 0 !important; }
+.rsvp-container #iv-confirmar .iv-btn { display: block !important; width: 100%; }
+.rsvp-container #iv-confirmar .iv-btn.iv-alt { background: #fff !important; color: #46522D !important; border: 1.5px solid #5C6B3E !important; box-shadow: none !important; }
+/* Pase tipo boleto con el nombre y los lugares */
+.pase:not([hidden]) { display: flex; position: relative; z-index: 1; width: min(340px, 86vw); margin: 1.9rem auto 0.4rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: #2F3B19; filter: drop-shadow(0 8px 12px rgba(150, 80, 95, 0.35)); }
+.pase-nombre { flex: 1; min-width: 0; padding: 1.3rem 1rem; background: #fff; text-align: left; border-radius: 14px 0 0 14px; }
+.pase-lugares { flex: none; width: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(160deg, #e59db1, #c9728a); color: #fff; line-height: 1.1; border-left: 2px dashed #fff; border-radius: 0 14px 14px 0; text-shadow: 0 1px 3px rgba(110, 35, 55, 0.55); }
+/* las muescas del boleto */
+.pase-nombre { -webkit-mask: radial-gradient(circle 10px at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 10px at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.pase-lugares { -webkit-mask: radial-gradient(circle 10px at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 10px at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.pase-lugares b { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 2.9rem; line-height: 1; font-variant-numeric: lining-nums; }
+.pase h3 { margin: 0.15rem 0 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.75rem; line-height: 1.15; color: #46552B; text-wrap: balance; }
+.pase.nombre-largo h3 { font-size: 1.4rem; }
+@media (min-width: 769px) { .pase:not([hidden]) { margin-bottom: 2.6rem; } }
